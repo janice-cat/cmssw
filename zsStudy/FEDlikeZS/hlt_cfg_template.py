@@ -3850,7 +3850,7 @@ process.hltOutputPhysicsHIPhysicsRawPrime = cms.OutputModule( "PoolOutputModule"
     ),
     SelectEvents = cms.untracked.PSet(  SelectEvents = cms.vstring( 'Dataset_HIPhysicsRawPrime' ) ),
     outputCommands = cms.untracked.vstring( 'drop *',
-      'keep FEDRawDataCollection_rawDataRepacker_*_*',
+    #   'keep FEDRawDataCollection_rawDataRepacker_*_*',
       'keep GlobalObjectMapRecord_hltGtStage2ObjectMap_*_*',
       "keep *_rawPrimeDataRepacker_*_*", 
       "keep *_hltSiStripClusters2ApproxClusters_*_*", 
@@ -3858,8 +3858,7 @@ process.hltOutputPhysicsHIPhysicsRawPrime = cms.OutputModule( "PoolOutputModule"
       "keep *_hltSiStripZeroSuppression_*_*", 
       "keep *_hltSiStripDigiToZSRaw_*_*", 
       "keep *_hltSiStripClusterizerForRawPrime_*_*", 
-    #   "keep *_TriggerResults_*_*", 
-    #   "keep *_hltTriggerSummaryAOD_*_*", 
+      "keep *_hltTriggerSummaryAOD_*_*", 
       "keep *_hltGtStage2Digis_*_*", 
       'keep edmTriggerResults_*_*_*',
       'keep triggerTriggerEvent_*_*_*' )
