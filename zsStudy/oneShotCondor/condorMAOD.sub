@@ -1,0 +1,38 @@
+universe = vanilla
+executable = runall.sh
+
+outputdir = file:/eos/cms/store/group/phys_heavyions/yuchenc/TrackZS/2025trackerZSCommissioning/run399465_PhysicsHITrackerNZS3
+
+# Arguments: 1) input file path, 2) index
+arguments = $(infile) $(index) $(outputdir)
+
+# Log files
+output = logs/job_$(index).out
+error  = logs/job_$(index).err
+log    = logs/job_$(index).log
+
+# Make sure logs directory exists
+# (mkdir logs before condor_submit)
+
+# Files to send with the job
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files = test_pset.py, reco_step1_RAW2DIGI_L1Reco_RECO_PAT.py, reco_step2_RAW2DIGI_L1Reco_RECO_PAT.py, runallmaod.sh, myProxy
+
+request_memory = 6 GB
+request_cpus = 4
+
+x509userproxy = myProxy
+requirements = (OpSysAndVer =?= "AlmaLinux9")
+
+# Only bring back the final file with index
+#transfer_output_files = reco_$(index).root
+##transfer_output_remaps = "reco_$(index).root = /eos/cms/store/group/phys_heavyions/soohwan/TrackerStudies2025/reco_$(index).root"
+
+# lxplus convenience: choose job flavour (runtime limit)
++JobFlavour = "tomorrow"
+
+##########################
+#  Queue some examples   #
+##########################
+queue infile, index from afile.txt
