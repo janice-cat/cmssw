@@ -199,7 +199,7 @@ int main(int argc, char const *argv[])
 	PlotStyle(h_barycenter_tot); h_barycenter_tot->SetLineColor(kBlue); 	h_barycenter_tot->Draw("");
 	
 	canv0->SaveAs(("img/"+plotPrefix+"_TotalClusters.pdf").c_str());
-	system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters.pdf /tmp/").c_str());
+	// system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters.pdf /tmp/").c_str());
 
 	delete canv0;
 
@@ -219,7 +219,7 @@ int main(int argc, char const *argv[])
 	latex.SetTextSize(22);
 	latex.DrawLatexNDC(0.61,0.94,"(preliminary)");
 	canvSingle0->SaveAs(("img/"+plotPrefix+"_TotalClusters_size.pdf").c_str());
-	system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters_size.pdf /tmp/").c_str());
+	// system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters_size.pdf /tmp/").c_str());
 
     h_size_tot->GetXaxis()->SetRangeUser(55,120);
     h_size_tot->Draw("");
@@ -231,7 +231,7 @@ int main(int argc, char const *argv[])
 	latex.SetTextSize(22);
 	latex.DrawLatexNDC(0.61,0.94,"(preliminary)");
 	canvSingle0->SaveAs(("img/"+plotPrefix+"_TotalClusters_size_zoom.pdf").c_str());
-	system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters_size_zoom.pdf /tmp/").c_str());
+	// system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters_size_zoom.pdf /tmp/").c_str());
 
 	h_charge_tot->Draw("");
 	gPad->SetLogy(0);
@@ -242,7 +242,7 @@ int main(int argc, char const *argv[])
 	latex.SetTextSize(22);
 	latex.DrawLatexNDC(0.61,0.94,"(preliminary)");
 	canvSingle0->SaveAs(("img/"+plotPrefix+"_TotalClusters_charge.pdf").c_str());
-	system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters_charge.pdf /tmp/").c_str());
+	// system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters_charge.pdf /tmp/").c_str());
 
 	h_barycenter_tot->Draw("");
 	latex.SetTextFont(63);
@@ -252,7 +252,7 @@ int main(int argc, char const *argv[])
 	latex.SetTextSize(22);
 	latex.DrawLatexNDC(0.61,0.94,"(preliminary)");
 	canvSingle0->SaveAs(("img/"+plotPrefix+"_TotalClusters_barycenter.pdf").c_str());
-	system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters_barycenter.pdf /tmp/").c_str());
+	// system(("dropbox_uploader.sh upload img/"+plotPrefix+"_TotalClusters_barycenter.pdf /tmp/").c_str());
 	
 	delete canvSingle0;
 
